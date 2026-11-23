@@ -303,6 +303,9 @@ const ONGLETS = [
     { id: "cercle", nom: "Cercle et disque" },
     { id: "pythagore", nom: "Théorème de Pythagore" },
   ]},
+  { id: "algo", nom: "Algorithmique", rubriques: [
+    { id: "pensee", nom: "Pensée informatique" },
+  ]},
 ];
 const VIDEOS = [
   { theme: "decimaux", niveau: "6e", perso: "un", c: "var(--orange)", formule: "2,5 + 1,75",
@@ -453,6 +456,10 @@ const VIDEOS = [
     titre: "Le postulat des parallèles",
     resume: "Un peu d'histoire : Euclide et le postulat des parallèles.",
     duree: "", lien: "https://tube-sciences-technologies.apps.education.fr/w/xoAcUkDxPGTgprQ1NhNvwJ" },
+  { theme: "pensee", niveau: "6e", perso: "un", c: "var(--bleu)", formule: "1 0 1 1",
+    titre: "La pensée informatique",
+    resume: "Décomposer un problème, repérer des régularités et écrire une suite d'instructions : penser comme un ordinateur.",
+    duree: "", lien: "https://tube-sciences-technologies.apps.education.fr/w/wB4F5opJiRTywF7TDNizFy" },
 ];
 const NIVEAUX = ["Tous", "6e", "5e", "4e", "3e"];
 
@@ -490,7 +497,7 @@ document.getElementById("liste").addEventListener("click", e => {
   ouvrirVideo(VIDEOS[+b.dataset.video]);
 });
 
-const ICONES = { nombres: "pointou", geometrie: "trigo" };
+const ICONES = { nombres: "pointou", geometrie: "trigo", algo: "un" };
 
 let niveau = "Tous";
 try { niveau = localStorage.getItem("niveau") || "Tous"; } catch (e) {}
