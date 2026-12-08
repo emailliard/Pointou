@@ -203,7 +203,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--bleu);outline-offse
   <h2><svg aria-hidden="true"><use href="#un"/></svg>Course chrono</h2>
   <ul>
     <li>La course dure <b>60 secondes</b>. Toutes les catégories sont mélangées.</li>
-    <li>Avant de commencer, choisis le temps pour chaque calcul : de <b>3 s</b> (très dur) à <b>10 s</b> (plus facile).</li>
+    <li>Avant de commencer, choisis le temps pour chaque calcul : de <b id="r-dmin">3 s</b> (très dur) à <b id="r-dmax">10 s</b> (plus facile).</li>
     <li>Si la barre verte se vide avant ta réponse, c'est « Trop tard ! ».</li>
     <li>Enchaîne les bonnes réponses : à 5 de suite, tes points comptent <b>× 2</b>, à 10 de suite <b>× 3</b>, à 15 de suite <b>× 4</b>. Une erreur, et tu repars à × 1.</li>
   </ul>
@@ -311,9 +311,10 @@ const PERSOS=PERSOS_BASE.map(([id,nom],i)=>{let s=Math.round(PARTS[i]*MAXS);if(i
 const BRAVO=["Bien joué !","Super !","Exact !","Trop fort !","Continue comme ça !","Parfait !","Ça roule !"];
 const ACCUEIL=["Prêt à battre ton record ?","Une petite partie ?","Chaque bonne réponse fait monter ton niveau !","Vise les 3 étoiles partout !"];
 const $=id=>document.getElementById(id);
-let S={xp:0,stars:{},bests:{},delai:6,err:{},perso:JEU.perso,son:true,last:"",days:0};
+const DELAIS=JEU.delais||[3,4,5,6,7,8,9,10],DEF=JEU.delaiDefaut||6;
+let S={xp:0,stars:{},bests:{},delai:DEF,err:{},perso:JEU.perso,son:true,last:"",days:0};
 try{const r=JSON.parse(localStorage.getItem(JEU.cle));if(r&&typeof r==="object")S={...S,...r}}catch(e){}
-if(![3,4,5,6,7,8,9,10].includes(S.delai))S.delai=6;
+if(!DELAIS.includes(S.delai))S.delai=DEF;
 const save=()=>{try{localStorage.setItem(JEU.cle,JSON.stringify(S))}catch(e){}};
 
 const totalStars=()=>JEU.cats.reduce((a,c)=>a+(S.stars[c.id]||0),0);
@@ -345,7 +346,7 @@ function accueil(){
   const nv=niveau(S.xp);$("niveau").textContent="Niveau "+nv.n;$("xp-barre").style.width=(100*nv.reste/nv.need)+"%";
   $("serie").textContent="Série : "+S.days+" jour"+(S.days>1?"s":"");
   $("record").textContent="Record "+(S.bests[S.delai]||0);
-  $("delais").innerHTML=[3,4,5,6,7,8,9,10].map(d=>`<button data-d="${d}" aria-pressed="${d===S.delai}">${d} s</button>`).join("");
+  $("delais").innerHTML=DELAIS.map(d=>`<button data-d="${d}" aria-pressed="${d===S.delai}">${d} s</button>`).join("");
   const d=listeDiff().length;$("nb-diff").textContent=d;$("go-diff").disabled=d===0;
   $("total-etoiles").textContent=totalStars()+" / "+MAXS+" étoiles";
   $("cats").innerHTML=JEU.cats.map(c=>`<button class="cat" data-c="${c.id}"><b>${rx(c.nom)}</b><span class="etoiles" aria-label="${S.stars[c.id]||0} étoile(s) sur 3">${etoiles(S.stars[c.id]||0)}</span></button>`).join("");
@@ -393,6 +394,7 @@ function suivante(id){
   else{if(G.i>=G.liste.length)return terminer();o=G.liste[G.i];$("compteur").textContent=(G.i+1)+" / "+G.liste.length}
   G.o=o;G.prevK=o.k;G.saisie="";G.lock=false;G.tard=false;G.t0=Date.now();
   $("temps-barre").style.width="100%";$("temps").classList.remove("urgent");
+  $("msg").innerHTML="&nbsp;";$("msg").style.color="";
   $("calc").innerHTML=rx(o.q);majRep();$("rep").className="calc rep";
 }
 function majRep(){$("rep").innerHTML=G.saisie?afficher(G.saisie):"&nbsp;"}
@@ -405,7 +407,8 @@ function touche(k){
   if(k===","&&(G.saisie.includes(",")||!/[0-9]$/.test(G.saisie)))return;
   if(G.saisie.length>=(JEU.expr?12:8))return;
   G.saisie+=k;majRep();bip(300+(Number(k)||5)*20,.05,"square",.05);
-  if(!JEU.expr&&(G.saisie===G.o.r||G.saisie.length>=G.o.r.length))verifier();
+  if(JEU.expr){const u=lireExpr(G.saisie),v=lireExpr(G.o.r);if(u&&u[0]===v[0]&&u[1]===v[1])verifier()}
+  else if(G.saisie===G.o.r||G.saisie.length>=G.o.r.length)verifier();
 }
 function anim(el,c){el.classList.remove(c);void el.getBoundingClientRect();el.classList.add(c)}
 function verifier(){
@@ -424,7 +427,7 @@ function verifier(){
     G.faux++;G.combo=0;G.temps.push(dt+3);
     S.err[o.k]={q:o.q,r:o.r,n:Math.min(3,((S.err[o.k]||{}).n||0)+2)};
     $("rep").classList.add("faux");anim(c,"oups");bip(160,.3,"sawtooth",.08);
-    $("msg").innerHTML=(G.tard?"Trop tard ! ":"")+"La réponse était "+afficher(o.r);$("msg").style.color="var(--rouge)";
+    $("msg").innerHTML=(G.tard?"⏱ Temps écoulé ! Tu n'as pas validé à temps. ":"")+"La réponse était "+afficher(o.r);$("msg").style.color="var(--rouge)";
     {const id=G.id;setTimeout(()=>{if(G&&G.id===id){$("rep").innerHTML=afficher(o.r);$("rep").className="calc rep juste"}},350);
     setTimeout(()=>suivante(id),1800)}
   }
@@ -482,9 +485,10 @@ document.addEventListener("keydown",e=>{if($("jeu").hidden)return;
 /* --- règles --- */
 $("r-but").innerHTML=rx(JEU.but);
 $("r-repondre").innerHTML=["Tape le résultat avec le clavier de l'écran ou celui de l'ordinateur.",
-  JEU.expr?"Quand ta réponse est complète, appuie sur <b>Valider</b> (ou sur la touche Entrée).":"Dès que ta réponse a le bon nombre de caractères, le jeu vérifie tout seul. Sinon, appuie sur <b>Valider</b>.",
+  JEU.expr?"Dès que ta réponse est juste, elle est acceptée toute seule. Si le jeu attend, ta réponse n'est pas encore juste : corrige-la, ou appuie sur <b>Valider</b> pour passer.":"Dès que ta réponse a le bon nombre de caractères, le jeu vérifie tout seul. Sinon, appuie sur <b>Valider</b>.",
   ...(JEU.astuces||[]),"Tu t'es trompé ? La bonne réponse s'affiche. Lis-la bien, puis on continue."].map(x=>`<li>${rx(x)}</li>`).join("");
 $("r-etoiles").innerHTML=`<b>★</b> 7 bonnes réponses sur 10<br><b>★★</b> 10 sur 10<br><b>★★★</b> 10 sur 10, en moins de ${JEU.seuil} secondes par calcul en moyenne`;
+$("r-dmin").textContent=DELAIS[0]+" s";$("r-dmax").textContent=DELAIS[DELAIS.length-1]+" s";
 $("aide-etoiles").textContent=`10 bonnes réponses sur 10 pour 2 étoiles, et en moins de ${JEU.seuil} secondes chacune pour la 3e.`;
 $("seuils").innerHTML=PERSOS.map(p=>`<div><svg aria-hidden="true"><use href="#${p.id}"/></svg>${p.nom}<br><b>${p.seuil?p.seuil+" ★":"dès le début"}</b></div>`).join("");
 
