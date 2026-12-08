@@ -63,6 +63,11 @@ h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
 .perso span { font-family: var(--font-display); font-weight: 600; font-size: .9rem; }
 .perso small { color: var(--muted); font-size: .72rem; text-align: center; line-height: 1.2; min-height: 2.4em; }
 
+/* --- bouton automatismes --- */
+.auto{margin-left:auto;align-self:center;display:inline-flex;align-items:center;min-height:44px;padding:6px 16px;border-radius:12px;background:var(--vert);color:#14181e;font:700 1rem var(--font-display);text-decoration:none;box-shadow:0 4px 0 #4f7a3c}
+.auto:hover{filter:brightness(1.07)}
+.auto:focus-visible{outline:3px solid var(--bleu);outline-offset:2px}
+
 /* --- jeu --- */
 .jeu{display:flex;align-items:center;gap:16px;margin-top:22px;padding:14px 18px;border-radius:16px;background:var(--jaune);color:#14181e;text-decoration:none;box-shadow:0 6px 0 #c9a23e}
 .jeu:hover{filter:brightness(1.05)}
@@ -248,6 +253,7 @@ footer { margin-top: 32px; color: var(--muted); font-size: .88rem; }
       <div class="perso"><svg><use href="#reglo"/></svg><span>Règlo</span><small>mesure et trace</small></div>
       <div class="perso"><svg><use href="#compassine"/></svg><span>Compassine</span><small>trace les cercles</small></div>
       <div class="perso"><svg><use href="#hulotte"/></svg><span>Pr Hulotte</span><small>ce qu'il faut retenir</small></div>
+      <a class="auto" id="lien-auto" href="automatismes.html">Automatismes</a>
     </div>
   </header>
 
