@@ -389,7 +389,11 @@ function tick(){
   if(G.lock)return;
   const q=Math.max(0,G.t0+G.delai*1000-Date.now());
   $("temps-barre").style.width=(100*q/(G.delai*1000))+"%";$("temps").classList.toggle("urgent",q<1500);
-  if(q<=0){G.tard=true;verifier()}
+  if(q<=0){
+    /* filet de sécurité : une réponse déjà juste au moment où le temps se termine est comptée juste */
+    const u=JEU.expr?lireExpr(G.saisie):null,v=JEU.expr?lireExpr(G.o.r):null;
+    G.tard=!(G.saisie&&(JEU.expr?(u&&u[0]===v[0]&&u[1]===v[1]):Math.abs(num(G.saisie)-num(G.o.r))<1e-9));
+    verifier()}
 }
 function suivante(id){
   if(!G||(id&&id!==G.id))return;
