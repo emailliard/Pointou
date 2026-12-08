@@ -70,6 +70,9 @@ a.carte:hover{border-color:var(--c)}
 .corps{padding:16px 18px 18px;display:grid;gap:8px;align-content:start}
 .corps h2{font-size:1.25rem;font-weight:600}
 .corps p{margin:0;color:var(--muted);font-size:.97rem}
+.vx{display:inline-block;width:.58em;height:.62em;vertical-align:-.04em;margin:0 .03em;overflow:visible}
+.vx path{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+.vignette svg.vx{width:.58em;height:.62em;flex:none}
 .btn{justify-self:end;margin-top:6px;font:600 1rem var(--fd);border-radius:10px;padding:8px 16px;background:var(--c);color:#12171e}
 .bientot{border-style:dashed;background:transparent}
 .bientot .vignette{background:transparent;border-bottom-style:dashed}
@@ -113,16 +116,21 @@ const JEUX=[
   {titre:"Les carrés jusqu'à 15²",niveau:"4e",perso:"trigo",c:"var(--jaune)",formule:"13² = ?",
    resume:"Les carrés de 1 à 15 par cœur, et les racines carrées qui vont avec.",
    lien:"auto-carres.html"},
-  {titre:"Les équations simples",niveau:"4e",perso:"hulotte",c:"#7FD1AE",formule:"7x = 56",
-   resume:"Trouver x de tête dans x + a = b, x − a = b ou ax = b, avec ou sans négatifs.",
+  {titre:"Les équations simples",niveau:"4e",perso:"hulotte",c:"#7FD1AE",formule:"7§ = 56",
+   resume:"Trouver § de tête dans § + a = b, § − a = b ou a§ = b, avec ou sans négatifs.",
    lien:"auto-equations.html"},
   {titre:"Image par une fonction",niveau:"3e",perso:"trigo",c:"#F78FB3",formule:"f(4) = ?",
-   resume:"Fonctions linéaires, affines ou avec un carré : remplacer x et calculer.",
+   resume:"Fonctions linéaires, affines ou avec un carré : remplacer § et calculer.",
    lien:"auto-fonctions.html"},
+  {titre:"Développer",niveau:"4e",perso:"un",c:"#FFB86B",formule:"3(§ + 4)",
+   resume:"Enlever les parenthèses avec k(a + b) = ka + kb, même avec un nombre négatif devant.",
+   lien:"auto-developper.html"},
   {titre:"D'autres jeux arrivent",niveau:"Bientôt",perso:"zero",c:"var(--vert)",formule:"…",
    resume:"De nouveaux automatismes seront ajoutés au fil de l'année. Reviens voir !",lien:""},
 ];
-const esc=s=>String(s).replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
+const VX='<svg class="vx" viewBox="0 0 10 10" aria-label="x" role="img"><path d="M1.6 1.4 C6.2 3.2 6.2 6.8 1.6 8.6 M8.4 1.4 C3.8 3.2 3.8 6.8 8.4 8.6"/></svg>';
+/* § dans un texte = le x arrondi */
+const esc=s=>String(s).replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch])).replace(/§/g,VX);
 document.getElementById("jeux").innerHTML=JEUX.map(j=>{
   const tag=j.lien?"a":"div",href=j.lien?` href="${esc(j.lien)}"`:"";
   return `<${tag} class="carte${j.lien?"":" bientot"}" style="--c:${j.c}"${href}>
