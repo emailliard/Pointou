@@ -32,6 +32,8 @@ a:focus-visible{outline:3px solid var(--bleu);outline-offset:2px}
 <symbol id="zero" viewBox="0 0 100 100"><ellipse cx="50" cy="52" rx="23" ry="34" fill="none" stroke="#C39BD3" stroke-width="10"/><use href="#yx" transform="translate(43 46) scale(6)"/><use href="#yx" transform="translate(57 46) scale(6)"/><path d="M44 60 Q50 66 56 60" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></symbol>
 <symbol id="un" viewBox="0 0 100 100"><path d="M54 88 V16 L38 31" fill="none" stroke="#FC6255" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><use href="#yx" transform="translate(48 44) scale(5.5)"/><use href="#yx" transform="translate(61 44) scale(5.5)"/><path d="M49 56 Q54 61 59 56" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round"/></symbol>
 <symbol id="trigo" viewBox="0 0 100 100"><path d="M27 62 L9 42 M73 62 L91 42" stroke="#83C167" stroke-width="6" stroke-linecap="round"/><polygon points="50,14 86,84 14,84" fill="#83C167" stroke="#83C167" stroke-width="4" stroke-linejoin="round"/><use href="#yx" transform="translate(43 58) scale(6.5)"/><use href="#yx" transform="translate(57 58) scale(6.5)"/><path d="M43 71 Q50 77 57 71" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round"/></symbol>
+<symbol id="reglo" viewBox="0 0 100 100"><rect x="36" y="8" width="30" height="84" rx="4" fill="#58C4DD"/><path d="M36 16h9M36 24h5M36 32h5M36 40h9M36 48h5M36 56h5M36 64h9M36 72h5M36 80h5M36 88h9" stroke="#111" stroke-width="1.8"/><use href="#yx" transform="translate(50 32) scale(5)"/><use href="#yx" transform="translate(61 32) scale(5)"/><path d="M50 44 Q55.5 49 61 44" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round"/></symbol>
+<symbol id="compassine" viewBox="0 0 100 100"><path d="M50 38 L32 86 M50 38 L68 86" stroke="#bfc6cf" stroke-width="7" stroke-linecap="round"/><path d="M32 86 L31 93" stroke="#fff" stroke-width="3"/><path d="M68 86 L69 93" stroke="#555" stroke-width="5"/><circle cx="50" cy="26" r="15" fill="#FFA94D"/><use href="#yx" transform="translate(44.5 24) scale(4.5)"/><use href="#yx" transform="translate(55.5 24) scale(4.5)"/><path d="M45 32 Q50 36 55 32" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round"/></symbol>
 <symbol id="hulotte" viewBox="0 0 100 100"><polygon points="26,34 32,18 40,30" fill="#A0785A"/><polygon points="74,34 68,18 60,30" fill="#A0785A"/><ellipse cx="50" cy="60" rx="28" ry="33" fill="#A0785A"/><ellipse cx="50" cy="73" rx="16" ry="17" fill="#D9C2A7"/><use href="#yx" transform="translate(40 50) scale(8)"/><use href="#yx" transform="translate(60 50) scale(8)"/><circle cx="40" cy="50" r="10.5" fill="none" stroke="#111" stroke-width="2.5"/><circle cx="60" cy="50" r="10.5" fill="none" stroke="#111" stroke-width="2.5"/><path d="M49.5 50h1" stroke="#111" stroke-width="2.5"/><polygon points="46,60 54,60 50,67" fill="#FFA94D"/><rect x="30" y="18" width="40" height="7" fill="#3a3a3a" stroke="#888" stroke-width="1"/><rect x="40" y="25" width="20" height="5" fill="#3a3a3a"/><path d="M62 22 L68 36" stroke="#FFD866" stroke-width="2.5" stroke-linecap="round"/></symbol>
 </defs></svg>
 
@@ -61,9 +63,9 @@ a:focus-visible{outline:3px solid var(--bleu);outline-offset:2px}
 .grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;padding-top:26px}
 .carte{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:grid;grid-template-rows:auto 1fr;color:inherit;text-decoration:none}
 a.carte:hover{border-color:var(--c)}
-.vignette{position:relative;aspect-ratio:16/7;max-width:100%;background:#0b0f14;display:flex;align-items:center;justify-content:space-between;padding:0 22px;border-bottom:3px solid var(--c)}
-.formule{font:600 clamp(1.5rem,4vw,2rem) var(--fd);color:var(--c);white-space:nowrap}
-.vignette svg{width:78px;height:78px;flex:none}
+.vignette{position:relative;aspect-ratio:16/7;max-width:100%;background:#0b0f14;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 20px;border-bottom:3px solid var(--c)}
+.formule{font:600 clamp(1.3rem,3.2vw,1.65rem) var(--fd);color:var(--c);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vignette svg{width:64px;height:64px;flex:none}
 .niveau{position:absolute;top:10px;left:12px;font:700 .8rem var(--fd);background:var(--fg);color:#12171e;border-radius:6px;padding:1px 8px}
 .corps{padding:16px 18px 18px;display:grid;gap:8px;align-content:start}
 .corps h2{font-size:1.25rem;font-weight:600}
@@ -93,6 +95,24 @@ const JEUX=[
   {titre:"Le défi des tables",niveau:"6e",perso:"pointou",c:"var(--jaune)",formule:"7 × 8 = ?",
    resume:"Les tables de multiplication de 2 à 10 : course chrono, étoiles à gagner et personnages à débloquer.",
    lien:"tables.html"},
+  {titre:"Multiplier et diviser par 10, 100, 0,1",niveau:"6e",perso:"reglo",c:"var(--bleu)",formule:"3,45 × 100",
+   resume:"Déplacer les chiffres d'un, deux ou trois rangs, avec ou sans virgule.",
+   lien:"auto-dix.html"},
+  {titre:"Les compléments à 10 et à 100",niveau:"6e",perso:"zero",c:"var(--vert)",formule:"37 + ? = 100",
+   resume:"Trouver ce qu'il manque pour arriver à 10, à 100 ou à 1.",
+   lien:"auto-complements.html"},
+  {titre:"Les conversions d'unités",niveau:"6e",perso:"reglo",c:"var(--orange)",formule:"2,5 km = ? m",
+   resume:"Longueurs, masses et contenances : convertir sans se tromper de sens.",
+   lien:"auto-conversions.html"},
+  {titre:"Fraction d'une quantité",niveau:"6e",perso:"compassine",c:"var(--violet)",formule:"⅔ de 18",
+   resume:"La moitié, le tiers, le quart… et les 2/5 d'un nombre.",
+   lien:"auto-fractions.html"},
+  {titre:"Additionner des relatifs",niveau:"5e",perso:"zero",c:"var(--rouge)",formule:"(−7) + (+4)",
+   resume:"Même signe ou signes contraires : le bon résultat avec le bon signe.",
+   lien:"auto-relatifs.html"},
+  {titre:"Les carrés jusqu'à 15²",niveau:"4e",perso:"trigo",c:"var(--jaune)",formule:"13² = ?",
+   resume:"Les carrés de 1 à 15 par cœur, et les racines carrées qui vont avec.",
+   lien:"auto-carres.html"},
   {titre:"D'autres jeux arrivent",niveau:"Bientôt",perso:"zero",c:"var(--vert)",formule:"…",
    resume:"De nouveaux automatismes seront ajoutés au fil de l'année. Reviens voir !",lien:""},
 ];

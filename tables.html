@@ -330,6 +330,7 @@ function start(mode,table){
   if(mode==="table")G.liste=shuffle([1,2,3,4,5,6,7,8,9,10]).map(m=>[table,m]);
   if(mode==="diff"){const k=Object.keys(S.err).filter(x=>S.err[x]>0);G.liste=shuffle(k.map(x=>x.split("x").map(Number))).slice(0,15)}
   $("temps").hidden=mode!=="chrono";$("combo").hidden=mode!=="chrono";
+  $("score").textContent="0 pt";$("combo").textContent="× 1";$("combo").classList.add("zero");$("msg").textContent="Tape ta réponse sur le clavier.";$("msg").style.color="";
   show("jeu");
   if(mode==="chrono"){G.fin=Date.now()+60000;G.delai=S.delai}
   suivante();

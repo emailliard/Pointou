@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les compléments</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+/* VOICE: un jeu de cour de récré, enthousiaste, jamais moqueur.
+   IDEA: une console de poche sur l'ardoise des vidéos, une couleur par automatisme.
+   PICTURE: le compagnon qui saute de joie, le calcul géant, le clavier.
+   COLOUR and TYPE: ardoise #12171e, couleur du jeu en dominante (--acc), couleurs des personnages en accents ; Fredoka + Atkinson Hyperlegible.
+   LAYOUT: une colonne de 620 px max ; accueil, partie, résultats, règles. */
+:root{color-scheme:dark;--bg:#12171e;--surface:#1b222c;--line:#2b3542;--fg:#eef1f5;--muted:#9ba7b6;
+--jaune:#FFD866;--bleu:#58C4DD;--vert:#83C167;--rouge:#FC6255;--orange:#FFA94D;--violet:#C39BD3;
+--acc:#83C167;--accd:#4f7a3c;
+--fd:"Fredoka","Trebuchet MS",system-ui,sans-serif;--fb:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 var(--fb);overflow-x:clip;
+padding:0 max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+h1,h2,h3{font-family:var(--fd);margin:0;text-wrap:balance;line-height:1.08}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--bleu);outline-offset:2px}
+.wrap{max-width:620px;margin:0 auto}
+[hidden]{display:none!important}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.62em;line-height:1.05;margin:0 .08em}
+.fr span:first-child{border-bottom:.09em solid currentColor;padding:0 .12em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="yx"><circle r="1" fill="#fff"/><circle r=".45" cy=".12" fill="#111"/></g>
+<symbol id="pointou" viewBox="0 0 100 100"><circle cx="50" cy="56" r="30" fill="#FFD866"/><use href="#yx" transform="translate(40 48) scale(8)"/><use href="#yx" transform="translate(60 48) scale(8)"/><circle cx="50" cy="60" r="3" fill="#111"/><path d="M39 68 Q50 77 61 68" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="zero" viewBox="0 0 100 100"><ellipse cx="50" cy="52" rx="23" ry="34" fill="none" stroke="#C39BD3" stroke-width="10"/><use href="#yx" transform="translate(43 46) scale(6)"/><use href="#yx" transform="translate(57 46) scale(6)"/><path d="M44 60 Q50 66 56 60" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></symbol>
+<symbol id="un" viewBox="0 0 100 100"><path d="M54 88 V16 L38 31" fill="none" stroke="#FC6255" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><use href="#yx" transform="translate(48 44) scale(5.5)"/><use href="#yx" transform="translate(61 44) scale(5.5)"/><path d="M49 56 Q54 61 59 56" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round"/></symbol>
+<symbol id="trigo" viewBox="0 0 100 100"><path d="M27 62 L9 42 M73 62 L91 42" stroke="#83C167" stroke-width="6" stroke-linecap="round"/><polygon points="50,14 86,84 14,84" fill="#83C167" stroke="#83C167" stroke-width="4" stroke-linejoin="round"/><use href="#yx" transform="translate(43 58) scale(6.5)"/><use href="#yx" transform="translate(57 58) scale(6.5)"/><path d="M43 71 Q50 77 57 71" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round"/></symbol>
+<symbol id="reglo" viewBox="0 0 100 100"><rect x="36" y="8" width="30" height="84" rx="4" fill="#58C4DD"/><path d="M36 16h9M36 24h5M36 32h5M36 40h9M36 48h5M36 56h5M36 64h9M36 72h5M36 80h5M36 88h9" stroke="#111" stroke-width="1.8"/><use href="#yx" transform="translate(50 32) scale(5)"/><use href="#yx" transform="translate(61 32) scale(5)"/><path d="M50 44 Q55.5 49 61 44" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round"/></symbol>
+<symbol id="compassine" viewBox="0 0 100 100"><path d="M50 38 L32 86 M50 38 L68 86" stroke="#bfc6cf" stroke-width="7" stroke-linecap="round"/><path d="M32 86 L31 93" stroke="#fff" stroke-width="3"/><path d="M68 86 L69 93" stroke="#555" stroke-width="5"/><circle cx="50" cy="26" r="15" fill="#FFA94D"/><use href="#yx" transform="translate(44.5 24) scale(4.5)"/><use href="#yx" transform="translate(55.5 24) scale(4.5)"/><path d="M45 32 Q50 36 55 32" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round"/></symbol>
+<symbol id="hulotte" viewBox="0 0 100 100"><polygon points="26,34 32,18 40,30" fill="#A0785A"/><polygon points="74,34 68,18 60,30" fill="#A0785A"/><ellipse cx="50" cy="60" rx="28" ry="33" fill="#A0785A"/><ellipse cx="50" cy="73" rx="16" ry="17" fill="#D9C2A7"/><use href="#yx" transform="translate(40 50) scale(8)"/><use href="#yx" transform="translate(60 50) scale(8)"/><circle cx="40" cy="50" r="10.5" fill="none" stroke="#111" stroke-width="2.5"/><circle cx="60" cy="50" r="10.5" fill="none" stroke="#111" stroke-width="2.5"/><path d="M49.5 50h1" stroke="#111" stroke-width="2.5"/><polygon points="46,60 54,60 50,67" fill="#FFA94D"/><rect x="30" y="18" width="40" height="7" fill="#3a3a3a" stroke="#888" stroke-width="1"/><rect x="40" y="25" width="20" height="5" fill="#3a3a3a"/><path d="M62 22 L68 36" stroke="#FFD866" stroke-width="2.5" stroke-linecap="round"/></symbol>
+</defs></svg>
+
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0}
+.top a{color:var(--bleu);text-decoration:none;font-weight:700}
+.top a:hover{text-decoration:underline}
+.son{background:var(--surface);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 14px;font-family:var(--fd);font-weight:600}
+</style>
+<div class="wrap top">
+  <a id="retour" href="automatismes.html">← Automatismes</a>
+  <button class="son" id="son" aria-pressed="true">Son : oui</button>
+</div>
+
+<style>
+.hero{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;padding:10px 0 22px}
+.hero h1{font-size:clamp(1.9rem,6.5vw,2.7rem);font-weight:700}
+.hero h1 span{color:var(--acc)}
+.tag{display:inline-block;font:700 .8rem var(--fd);background:var(--fg);color:#12171e;border-radius:6px;padding:1px 8px;margin-bottom:6px}
+.compa{width:clamp(110px,28vw,150px);aspect-ratio:1}
+.compa svg{width:100%;height:100%;filter:drop-shadow(0 10px 0 rgba(0,0,0,.35))}
+.bulle{background:#fff;color:#111;border-radius:16px;padding:10px 14px;font-weight:700;margin-top:10px;position:relative;max-width:34ch}
+.bulle::before{content:"";position:absolute;left:-10px;top:16px;border:10px solid transparent;border-right-color:#fff;border-left:0}
+.niv{display:flex;align-items:center;gap:10px;margin-top:12px;font-family:var(--fd);font-weight:600;flex-wrap:wrap}
+.xp{flex:1 1 140px;height:12px;background:var(--line);border-radius:99px;overflow:hidden}
+.xp i{display:block;height:100%;background:var(--acc);border-radius:99px;transition:width .6s}
+.pastille{background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:2px 10px;font-size:.9rem;white-space:nowrap}
+.regles-lien{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;color:var(--bleu);font-weight:700;text-underline-offset:3px}
+.bloc{margin-top:22px}
+.bloc h2{font-size:1.3rem;font-weight:600;margin-bottom:10px}
+.bloc h2 small{font:400 .9rem var(--fb);color:var(--muted);margin-left:6px}
+.mode{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;border:0;border-radius:16px;padding:16px 20px;background:var(--acc);color:#14181e;box-shadow:0 6px 0 var(--accd)}
+.mode:active{transform:translateY(4px);box-shadow:0 2px 0 var(--accd)}
+.mode>div{flex:1}
+.mode b{font:700 1.45rem var(--fd);display:block}
+.mode span{font-size:.95rem}
+.mode .rec{flex:none;font:700 1.1rem var(--fd);background:#14181e;color:var(--acc);border-radius:10px;padding:6px 12px;white-space:nowrap}
+.delais{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:16px;font-weight:700}
+.delais div{display:flex;gap:6px;flex-wrap:wrap}
+.delais button{min-width:48px;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--surface);font:700 1.05rem var(--fd)}
+.delais button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#14181e}
+.mode.diff{background:var(--surface);color:var(--fg);border:2px solid var(--rouge);box-shadow:0 6px 0 #7a2f29;margin-top:14px}
+.mode.diff .rec{background:var(--rouge);color:#14181e}
+.mode:disabled{opacity:.5;cursor:default}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.cat{background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:12px 8px;min-height:84px;display:grid;justify-items:center;align-content:center;gap:4px;text-align:center}
+.cat:hover{border-color:var(--acc)}
+.cat b{font:700 1.1rem var(--fd);line-height:1.15}
+.etoiles{letter-spacing:2px;color:var(--line);font-size:1.05rem}
+.etoiles .on{color:var(--jaune)}
+.collec{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.perso{background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:6px 2px;display:grid;justify-items:center;gap:2px}
+.perso svg{width:100%;max-width:56px;aspect-ratio:1}
+.perso small{font-size:.72rem;color:var(--muted);text-align:center;line-height:1.15}
+.perso.choisi{border-color:var(--acc)}
+.perso.bloque svg{filter:brightness(0) opacity(.35)}
+.perso.bloque{cursor:default}
+.aide{color:var(--muted);font-size:.9rem;margin-top:8px}
+@media (max-width:480px){.collec{grid-template-columns:repeat(4,minmax(0,1fr))}.hero{grid-template-columns:1fr;justify-items:center;text-align:center}.bulle::before{display:none}.niv{justify-content:center}}
+</style>
+<main class="wrap" id="accueil">
+  <section class="hero">
+    <div class="compa"><svg id="compa-accueil"><use href="#pointou"/></svg></div>
+    <div>
+      <span class="tag">6e</span>
+      <h1>Les compléments à <span>10 et à 100</span></h1>
+      <div class="bulle" id="bulle-accueil">Prêt à battre ton record ?</div>
+      <div class="niv"><span id="niveau">Niveau 1</span><div class="xp" aria-hidden="true"><i id="xp-barre" style="width:0"></i></div><span class="pastille" id="serie">Série : 0 jour</span></div>
+      <a class="regles-lien" href="#regles">Comment jouer ?</a>
+    </div>
+  </section>
+
+  <section class="bloc">
+    <button class="mode" id="go-chrono"><div><b>Course chrono</b><span>60 secondes, tout mélangé : bats ton record et fais monter ton niveau.</span></div><span class="rec" id="record">Record 0</span></button>
+    <div class="delais"><span>Temps pour chaque calcul :</span><div id="delais" role="group" aria-label="Temps pour chaque calcul"></div></div>
+    <button class="mode diff" id="go-diff"><div><b>Mes calculs difficiles</b><span>Les calculs où tu t'es trompé reviennent ici.</span></div><span class="rec" id="nb-diff">0</span></button>
+  </section>
+
+  <section class="bloc">
+    <h2>Entraînement <small id="total-etoiles"></small></h2>
+    <p class="aide" style="margin:-4px 0 10px">C'est ici que tu gagnes les étoiles qui débloquent les personnages : choisis une catégorie.</p>
+    <div class="cats" id="cats"></div>
+    <p class="aide" id="aide-etoiles"></p>
+  </section>
+
+  <section class="bloc">
+    <h2>Ma collection</h2>
+    <div class="collec" id="collec"></div>
+    <p class="aide">Gagne des étoiles pour débloquer les personnages, puis touche-en un pour qu'il t'accompagne.</p>
+  </section>
+</main>
+
+<style>
+.hud{display:flex;justify-content:space-between;align-items:center;gap:10px;font-family:var(--fd);font-weight:600}
+.hud .score{font-size:1.6rem}
+.combo{background:var(--orange);color:#14181e;border-radius:10px;padding:2px 10px;font-size:1.1rem}
+.combo.zero{background:var(--line);color:var(--muted)}
+.temps{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:10px 0}
+.temps i{display:block;height:100%;background:var(--vert);border-radius:99px}
+.temps.urgent i{background:var(--rouge)}
+.scene{display:grid;grid-template-columns:80px 1fr;align-items:center;gap:12px;background:#0b0f14;border:2px solid var(--line);border-radius:20px;padding:16px 14px;margin-top:6px}
+.scene svg{width:80px;height:80px}
+.calc{font:700 clamp(1.9rem,8.5vw,3.2rem) var(--fd);text-align:center;font-variant-numeric:tabular-nums;line-height:1.2}
+.calc .trou{color:var(--acc)}
+.rep{display:block;min-width:2.2ch;margin:8px auto 0;border-bottom:4px solid var(--acc);color:var(--acc);text-align:center;min-height:1.2em;width:max-content;padding:0 8px;white-space:nowrap}
+.rep.faux{color:var(--rouge);border-color:var(--rouge)}
+.rep.juste{color:var(--vert);border-color:var(--vert)}
+.msg{text-align:center;min-height:1.6em;font-weight:700;margin:10px 0 4px;color:var(--muted)}
+.clavier{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:8px}
+.clavier button{grid-column:span 2;min-height:60px;border-radius:14px;border:0;background:var(--surface);box-shadow:0 5px 0 #0a0d12;font:700 1.8rem var(--fd)}
+.clavier button:active{transform:translateY(3px);box-shadow:0 2px 0 #0a0d12}
+.clavier .eff{grid-column:span 3;font-size:1.1rem;background:var(--line)}
+.clavier .ok{grid-column:span 3;font-size:1.1rem;background:var(--vert);color:#14181e}
+.stop{display:block;margin:18px auto 0;background:none;border:0;color:var(--muted);text-decoration:underline;min-height:44px}
+.hop{animation:hop .45s}
+@keyframes hop{30%{transform:translateY(-22px) scale(1.06)}60%{transform:translateY(0) scaleY(.9)}}
+.oups{animation:oups .4s}
+@keyframes oups{20%,60%{transform:translateX(-8px) rotate(-4deg)}40%,80%{transform:translateX(8px) rotate(4deg)}}
+.pop{animation:pop .35s}
+@keyframes pop{50%{transform:scale(1.35)}}
+</style>
+<main class="wrap" id="jeu" hidden>
+  <div class="hud"><span class="score" id="score">0 pt</span><span class="combo zero" id="combo">× 1</span><span id="compteur">60 s</span></div>
+  <div class="temps" id="temps"><i id="temps-barre" style="width:100%"></i></div>
+  <div class="scene">
+    <svg id="compa-jeu" aria-hidden="true"><use href="#pointou"/></svg>
+    <div><div class="calc" id="calc" aria-live="polite"></div><span class="calc rep" id="rep" aria-live="polite">&nbsp;</span></div>
+  </div>
+  <p class="msg" id="msg">Tape ta réponse sur le clavier.</p>
+  <div class="clavier" id="clavier"></div>
+  <button class="stop" id="stop">Arrêter la partie</button>
+</main>
+
+<style>
+.regles{padding-top:6px}
+.regles h1{font-size:clamp(1.9rem,7vw,2.5rem)}
+.regles h2{font-size:1.3rem;margin:26px 0 8px;display:flex;align-items:center;gap:10px}
+.regles h2 svg{width:40px;height:40px;flex:none}
+.regles p,.regles li{max-width:60ch}
+.regles ul{padding-left:1.2em;margin:0;display:grid;gap:6px}
+.regles li::marker{color:var(--acc)}
+.regles b{color:var(--acc)}
+.cadre{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-top:8px}
+.cadre b{color:var(--jaune)}
+.seuils{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px;margin-top:8px}
+.seuils div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px 2px;text-align:center;font-size:.8rem;overflow-wrap:anywhere}
+.seuils svg{width:44px;height:44px;display:block;margin:0 auto}
+.hulotte{display:flex;gap:12px;align-items:center;background:#fff;color:#111;border-radius:16px;padding:12px 16px;margin-top:26px;font-weight:700}
+.hulotte svg{width:64px;height:64px;flex:none}
+.retour{display:inline-flex;align-items:center;min-height:52px;padding:0 22px;border-radius:14px;margin-top:24px;font:700 1.15rem var(--fd);background:var(--acc);color:#14181e;text-decoration:none;box-shadow:0 5px 0 var(--accd)}
+</style>
+<main class="wrap regles" id="regles" hidden>
+  <h1>Comment jouer ?</h1>
+  <p id="r-but"></p>
+
+  <h2><svg aria-hidden="true"><use href="#pointou"/></svg>Répondre</h2>
+  <ul id="r-repondre"></ul>
+
+  <h2><svg aria-hidden="true"><use href="#un"/></svg>Course chrono</h2>
+  <ul>
+    <li>La course dure <b>60 secondes</b>. Toutes les catégories sont mélangées.</li>
+    <li>Avant de commencer, choisis le temps pour chaque calcul : de <b>3 s</b> (très dur) à <b>8 s</b> (plus facile).</li>
+    <li>Si la barre verte se vide avant ta réponse, c'est « Trop tard ! ».</li>
+    <li>Enchaîne les bonnes réponses : à 5 de suite, tes points comptent <b>× 2</b>, à 10 de suite <b>× 3</b>, à 15 de suite <b>× 4</b>. Une erreur, et tu repars à × 1.</li>
+  </ul>
+
+  <h2><svg aria-hidden="true"><use href="#trigo"/></svg>Entraînement</h2>
+  <ul><li>Choisis une catégorie : tu as 10 calculs, sans chrono. Tu gagnes des étoiles :</li></ul>
+  <div class="cadre" id="r-etoiles"></div>
+
+  <h2><svg aria-hidden="true"><use href="#zero"/></svg>Mes calculs difficiles</h2>
+  <ul>
+    <li>Chaque calcul raté est mis de côté ici. Réussis-le <b>2 fois</b> pour qu'il disparaisse.</li>
+    <li>Ces calculs reviennent aussi dans la course chrono.</li>
+  </ul>
+
+  <h2><svg aria-hidden="true"><use href="#compassine"/></svg>Les récompenses</h2>
+  <ul><li><b>Les étoiles</b> débloquent les personnages. Touche ensuite un personnage pour qu'il joue avec toi.</li></ul>
+  <div class="seuils" id="seuils"></div>
+  <ul style="margin-top:12px">
+    <li><b>Le niveau</b> monte avec tes points d'expérience : 1 point par bonne réponse, et 5 en plus pour un 10 sur 10.</li>
+    <li><b>La série</b> compte les jours où tu as joué à la suite.</li>
+  </ul>
+
+  <h2><svg aria-hidden="true"><use href="#reglo"/></svg>Attention</h2>
+  <p>Ta progression est gardée <b>sur cet appareil et dans ce navigateur</b>. Si tu changes d'ordinateur ou de téléphone, tu repars de zéro.</p>
+
+  <div class="hulotte"><svg aria-hidden="true"><use href="#hulotte"/></svg><span>Mon conseil : 5 minutes par jour, c'est bien plus efficace qu'une heure une fois par semaine !</span></div>
+  <a class="retour" href="#">← Retour au jeu</a>
+</main>
+
+<style>
+.fin{text-align:center;padding-top:20px}
+.fin svg.grand{width:140px;height:140px}
+.fin h2{font-size:clamp(2rem,8vw,2.8rem);margin-top:6px}
+.gros{font:700 clamp(3rem,14vw,4.6rem) var(--fd);color:var(--acc);line-height:1;margin:10px 0}
+.fin .etoiles{font-size:2.4rem}
+.lignes{display:grid;gap:8px;margin:18px auto;max-width:420px;text-align:left}
+.lignes div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;justify-content:space-between;gap:10px}
+.lignes b{font-family:var(--fd);text-align:right}
+.debloque{background:var(--acc);color:#14181e;border-radius:16px;padding:14px;display:flex;align-items:center;gap:12px;max-width:420px;margin:0 auto;text-align:left;font-weight:700}
+.debloque svg{width:64px;height:64px;flex:none}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.actions button{min-height:52px;padding:0 22px;border-radius:14px;border:0;font:700 1.15rem var(--fd);background:var(--acc);color:#14181e;box-shadow:0 5px 0 var(--accd)}
+.actions button.sec{background:var(--surface);color:var(--fg);box-shadow:0 5px 0 #0a0d12;border:1px solid var(--line)}
+</style>
+<main class="wrap fin" id="fin" hidden>
+  <svg class="grand hop" id="compa-fin" aria-hidden="true"><use href="#pointou"/></svg>
+  <h2 id="fin-titre">Bravo !</h2>
+  <div class="gros" id="fin-score">0</div>
+  <div class="etoiles" id="fin-etoiles"></div>
+  <div class="lignes" id="fin-lignes"></div>
+  <div class="debloque" id="fin-debloque" hidden></div>
+  <div class="actions"><button id="rejouer">Rejouer</button><button class="sec" id="menu">Accueil</button></div>
+</main>
+
+<script>
+{
+/* --- outils pour fabriquer les calculs --- */
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+/* nombre décimal exact : m × 10^e, écrit avec une virgule */
+function fmt(m,e){
+  const neg=m<0;m=Math.abs(m);let s;
+  if(e>=0)s=String(m)+"0".repeat(e);
+  else{let t=String(m).padStart(-e+1,"0");const ent=t.slice(0,t.length+e);let dec=t.slice(t.length+e).replace(/0+$/,"");s=dec?ent+","+dec:ent}
+  return (neg&&s!=="0"?"−":"")+s;
+}
+const frac=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const trou='<span class="trou">?</span>';
+
+/* ================= LE JEU ================= */
+const c10=()=>{const a=rnd(1,9);return{q:`${a} + ${trou} = 10`,r:String(10-a)}};
+const c100d=()=>{const a=10*rnd(1,9);return{q:`${a} + ${trou} = 100`,r:String(100-a)}};
+const c100=()=>{const a=rnd(1,99);return{q:`${a} + ${trou} = 100`,r:String(100-a)}};
+const c1=()=>{if(Math.random()<.5){const a=rnd(1,9);return{q:`${fmt(a,-1)} + ${trou} = 1`,r:fmt(10-a,-1)}}
+  const a=rnd(1,99);return{q:`${fmt(a,-2)} + ${trou} = 1`,r:fmt(100-a,-2)}};
+const JEU={cle:"pointou-auto-complements-v1",perso:"zero",seuil:3,virgule:true,moins:false,
+ but:"Le but : trouver <b>ce qu'il manque</b> pour arriver à 10, à 100 ou à 1.",
+ astuces:["Pour les compléments à 1, utilise la touche <b>,</b> du clavier."],
+ cats:[{id:"c10",nom:"Compléments à 10",gen:c10},{id:"c100d",nom:"À 100 (dizaines)",gen:c100d},
+       {id:"c100",nom:"Compléments à 100",gen:c100},{id:"c1",nom:"Compléments à 1",gen:c1}]};
+/* ========================================== */
+
+const PERSOS_BASE=[["pointou","Pointou"],["zero","Zéro"],["un","Un"],["compassine","Compassine"],["reglo","Règlo"],["trigo","Trigo"],["hulotte","Pr Hulotte"]];
+const MAXS=3*JEU.cats.length,PARTS=[0,.12,.25,.4,.55,.75,1];
+let prev=-1;
+const PERSOS=PERSOS_BASE.map(([id,nom],i)=>{let s=Math.round(PARTS[i]*MAXS);if(i&&s<=prev)s=prev+1;prev=s;return{id,nom,seuil:s}});
+const BRAVO=["Bien joué !","Super !","Exact !","Trop fort !","Continue comme ça !","Parfait !","Ça roule !"];
+const ACCUEIL=["Prêt à battre ton record ?","Une petite partie ?","Chaque bonne réponse fait monter ton niveau !","Vise les 3 étoiles partout !"];
+const $=id=>document.getElementById(id);
+let S={xp:0,stars:{},bests:{},delai:6,err:{},perso:JEU.perso,son:true,last:"",days:0};
+try{const r=JSON.parse(localStorage.getItem(JEU.cle));if(r&&typeof r==="object")S={...S,...r}}catch(e){}
+if(![3,4,5,6,7,8].includes(S.delai))S.delai=6;
+const save=()=>{try{localStorage.setItem(JEU.cle,JSON.stringify(S))}catch(e){}};
+
+const totalStars=()=>JEU.cats.reduce((a,c)=>a+(S.stars[c.id]||0),0);
+const unlocked=p=>totalStars()>=p.seuil;
+function niveau(xp){let n=1,need=40;while(xp>=need){xp-=need;n++;need+=20}return{n,reste:xp,need}}
+const jour=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const listeDiff=()=>Object.entries(S.err).filter(([k,v])=>v&&v.n>0);
+const etoiles=n=>[0,1,2].map(i=>`<span class="${i<n?"on":""}">★</span>`).join("");
+const texte=h=>h.replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim();
+const num=s=>Number(String(s).replace(/\s/g,"").replace("−","-").replace(",","."));
+
+/* --- son --- */
+let actx=null;
+function bip(f,dur=.12,type="sine",vol=.15){
+  if(!S.son)return;
+  try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    const o=actx.createOscillator(),g=actx.createGain();o.type=type;o.frequency.value=f;
+    g.gain.setValueAtTime(vol,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+dur);
+    o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+dur)}catch(e){}
+}
+const fanfare=()=>[523,659,784,1047].forEach((f,i)=>setTimeout(()=>bip(f,.18,"triangle"),i*110));
+
+/* --- accueil --- */
+function setPerso(){document.querySelectorAll("#compa-accueil use,#compa-jeu use,#compa-fin use").forEach(u=>u.setAttribute("href","#"+S.perso))}
+function accueil(){
+  if(!unlocked(PERSOS.find(p=>p.id===S.perso)||PERSOS[0]))S.perso=JEU.perso;
+  setPerso();
+  $("bulle-accueil").textContent=ACCUEIL[Math.floor(Math.random()*ACCUEIL.length)];
+  const nv=niveau(S.xp);$("niveau").textContent="Niveau "+nv.n;$("xp-barre").style.width=(100*nv.reste/nv.need)+"%";
+  $("serie").textContent="Série : "+S.days+" jour"+(S.days>1?"s":"");
+  $("record").textContent="Record "+(S.bests[S.delai]||0);
+  $("delais").innerHTML=[3,4,5,6,7,8].map(d=>`<button data-d="${d}" aria-pressed="${d===S.delai}">${d} s</button>`).join("");
+  const d=listeDiff().length;$("nb-diff").textContent=d;$("go-diff").disabled=d===0;
+  $("total-etoiles").textContent=totalStars()+" / "+MAXS+" étoiles";
+  $("cats").innerHTML=JEU.cats.map(c=>`<button class="cat" data-c="${c.id}"><b>${c.nom}</b><span class="etoiles" aria-label="${S.stars[c.id]||0} étoile(s) sur 3">${etoiles(S.stars[c.id]||0)}</span></button>`).join("");
+  $("collec").innerHTML=PERSOS.map(p=>{const ok=unlocked(p);
+    return `<button class="perso${ok?"":" bloque"}${p.id===S.perso?" choisi":""}" data-p="${p.id}" ${ok?"":"disabled"} aria-label="${p.nom}${ok?"":" : à débloquer"}"><svg aria-hidden="true"><use href="#${p.id}"/></svg><small>${ok?p.nom:p.seuil+" ★"}</small></button>`}).join("");
+  show("accueil");
+}
+function show(id){["accueil","jeu","fin","regles"].forEach(x=>$(x).hidden=x!==id);window.scrollTo(0,0)}
+
+/* --- partie --- */
+let G=null,timer=null;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function question(cat){
+  const c=cat||pick(JEU.cats);
+  const diff=listeDiff();
+  if(!cat&&diff.length&&Math.random()<.25){const [k,v]=pick(diff);return{q:v.q,r:v.r,k}}
+  let o,n=0;do{o=c.gen();n++}while(G&&G.prevK===texte(o.q)&&n<20);
+  return{q:o.q,r:String(o.r),k:texte(o.q)};
+}
+function serie(cat){const l=[],vus=new Set();let n=0;while(l.length<10&&n<400){const o=question(cat);n++;if(vus.has(o.k)&&n<300)continue;vus.add(o.k);l.push(o)}return l}
+function start(mode,catId){
+  G={id:Date.now()+Math.random(),mode,catId,score:0,combo:0,maxCombo:0,bons:0,faux:0,i:0,prevK:"",lock:false,temps:[],t0:Date.now(),fin:0,anciennesEtoiles:totalStars(),ancienNiv:niveau(S.xp).n};
+  if(mode==="cat")G.liste=serie(JEU.cats.find(c=>c.id===catId));
+  if(mode==="diff")G.liste=shuffle(listeDiff().map(([k,v])=>({q:v.q,r:v.r,k}))).slice(0,15);
+  $("temps").hidden=mode!=="chrono";$("combo").hidden=mode!=="chrono";
+  $("score").textContent="0 pt";$("combo").textContent="× 1";$("combo").classList.add("zero");$("msg").textContent="Tape ta réponse sur le clavier.";$("msg").style.color="";
+  show("jeu");
+  if(mode==="chrono"){G.fin=Date.now()+60000;G.delai=S.delai}
+  suivante();
+  if(mode==="chrono"){tick();timer=setInterval(tick,100)}
+}
+function tick(){
+  if(!G)return;
+  const r=Math.max(0,G.fin-Date.now());$("compteur").textContent=Math.ceil(r/1000)+" s";
+  if(r<=0)return terminer();
+  if(G.lock)return;
+  const q=Math.max(0,G.t0+G.delai*1000-Date.now());
+  $("temps-barre").style.width=(100*q/(G.delai*1000))+"%";$("temps").classList.toggle("urgent",q<1500);
+  if(q<=0){G.tard=true;verifier()}
+}
+function suivante(id){
+  if(!G||(id&&id!==G.id))return;
+  let o;
+  if(G.mode==="chrono")o=question();
+  else{if(G.i>=G.liste.length)return terminer();o=G.liste[G.i];$("compteur").textContent=(G.i+1)+" / "+G.liste.length}
+  G.o=o;G.prevK=o.k;G.saisie="";G.lock=false;G.tard=false;G.t0=Date.now();
+  $("temps-barre").style.width="100%";$("temps").classList.remove("urgent");
+  $("calc").innerHTML=o.q;majRep();$("rep").className="calc rep";
+}
+function majRep(){$("rep").textContent=G.saisie||" "}
+function touche(k){
+  if(!G||G.lock||$("jeu").hidden)return;
+  if(k==="eff"){G.saisie=G.saisie.slice(0,-1);majRep();return}
+  if(k==="ok"){if(G.saisie)verifier();return}
+  if(k==="−"&&G.saisie)return;
+  if(k===","&&(G.saisie.includes(",")||!/[0-9]$/.test(G.saisie)))return;
+  if(G.saisie.length>=8)return;
+  G.saisie+=k;majRep();bip(300+(Number(k)||5)*20,.05,"square",.05);
+  if(G.saisie===G.o.r||G.saisie.length>=G.o.r.length)verifier();
+}
+function anim(el,c){el.classList.remove(c);void el.getBoundingClientRect();el.classList.add(c)}
+function verifier(){
+  G.lock=true;
+  const ok=!G.tard&&Math.abs(num(G.saisie)-num(G.o.r))<1e-9,dt=(Date.now()-G.t0)/1000,c=$("compa-jeu"),o=G.o;
+  if(ok){
+    G.bons++;G.combo++;G.maxCombo=Math.max(G.maxCombo,G.combo);G.temps.push(dt);
+    const mult=Math.min(4,1+Math.floor(G.combo/5));G.score+=10*mult;
+    if(S.err[o.k]){S.err[o.k].n--;if(S.err[o.k].n<=0)delete S.err[o.k]}
+    $("rep").classList.add("juste");anim(c,"hop");
+    bip(440*Math.pow(2,Math.min(G.combo,12)/12),.14,"triangle");
+    $("msg").textContent=G.combo>=5&&G.combo%5===0?"Combo × "+mult+" !":BRAVO[Math.floor(Math.random()*BRAVO.length)];
+    $("msg").style.color="var(--vert)";
+    {const id=G.id;setTimeout(()=>suivante(id),G.mode==="chrono"?250:450)}
+  }else{
+    G.faux++;G.combo=0;G.temps.push(dt+3);
+    S.err[o.k]={q:o.q,r:o.r,n:Math.min(3,((S.err[o.k]||{}).n||0)+2)};
+    $("rep").classList.add("faux");anim(c,"oups");bip(160,.3,"sawtooth",.08);
+    $("msg").textContent=(G.tard?"Trop tard ! ":"")+"La réponse était "+o.r;$("msg").style.color="var(--rouge)";
+    {const id=G.id;setTimeout(()=>{if(G&&G.id===id){$("rep").textContent=o.r;$("rep").className="calc rep juste"}},350);
+    setTimeout(()=>suivante(id),1800)}
+  }
+  G.i++;
+  const cb=$("combo"),mult=Math.min(4,1+Math.floor(G.combo/5));
+  cb.textContent="× "+mult+(G.combo?" · "+G.combo+" de suite":"");cb.classList.toggle("zero",G.combo===0);if(ok&&G.combo&&G.combo%5===0)anim(cb,"pop");
+  $("score").textContent=G.score+" pt";save();
+}
+function terminer(){
+  clearInterval(timer);timer=null;if(!G)return;
+  const g=G;G=null;
+  const lignes=[];let titre="Bravo !",gros="",stars="";
+  if(g.mode==="chrono"){
+    gros=g.score+" pt";const best=S.bests[g.delai]||0,rec=g.score>best&&g.score>0;if(rec){S.bests[g.delai]=g.score;titre="Nouveau record !"}
+    lignes.push(["Bonnes réponses",g.bons],["Meilleure série",g.maxCombo+" de suite"],["Record à "+g.delai+" s par calcul",(S.bests[g.delai]||0)+" pt"],["Les étoiles ?","En Entraînement"]);
+    if(rec)fanfare();
+  }else if(g.mode==="cat"){
+    const cat=JEU.cats.find(c=>c.id===g.catId),moy=g.temps.length?g.temps.reduce((a,b)=>a+b,0)/g.temps.length:99;
+    let n=g.bons>=7?1:0;if(g.bons===10)n=2;if(g.bons===10&&moy<JEU.seuil)n=3;
+    const avant=S.stars[g.catId]||0;if(n>avant)S.stars[g.catId]=n;
+    gros=g.bons+" / 10";stars=etoiles(n);
+    titre=n===3?"Catégorie maîtrisée !":n>avant?"Nouvelle étoile !":n>0?"Bien joué !":"Encore un petit effort !";
+    lignes.push(["Temps moyen",moy.toFixed(1).replace(".",",")+" s par calcul"],["Étoiles : "+texte(cat.nom),etoiles(S.stars[g.catId]||0)]);
+    if(n>avant)fanfare();
+  }else{
+    gros=g.bons+" / "+(g.bons+g.faux);titre=g.faux===0?"Plus aucune erreur !":"Ça progresse !";
+    lignes.push(["Calculs difficiles restants",listeDiff().length]);
+  }
+  const gain=g.bons+(g.mode==="cat"&&g.bons===10?5:0);S.xp+=gain;
+  const nv=niveau(S.xp).n;lignes.push(["Points d'expérience","+ "+gain+(nv>g.ancienNiv?" · niveau "+nv+" !":"")]);
+  const t=jour(new Date());if(g.bons>0&&S.last!==t){const y=new Date();y.setDate(y.getDate()-1);S.days=S.last===jour(y)?S.days+1:1;S.last=t}
+  save();
+  $("fin-titre").textContent=titre;$("fin-score").textContent=gros;$("fin-etoiles").innerHTML=stars;
+  $("fin-lignes").innerHTML=lignes.map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join("");
+  const nouveaux=PERSOS.filter(p=>p.seuil>g.anciennesEtoiles&&unlocked(p));
+  const db=$("fin-debloque");db.hidden=!nouveaux.length;
+  if(nouveaux.length){const p=nouveaux[nouveaux.length-1];db.innerHTML=`<svg aria-hidden="true"><use href="#${p.id}"/></svg><span>Nouveau personnage débloqué : ${p.nom} ! Choisis-le dans ta collection.</span>`}
+  $("rejouer").dataset.mode=g.mode;$("rejouer").dataset.c=g.catId||"";
+  setPerso();show("fin");anim($("compa-fin"),"hop");
+}
+
+/* --- clavier --- */
+const extras=[JEU.moins?"−":null,"0",JEU.virgule?",":null].filter(Boolean);
+const touches=["7","8","9","4","5","6","1","2","3",...extras,"eff","ok"];
+$("clavier").innerHTML=touches.map(k=>{
+  const lab={eff:"⌫ Effacer",ok:"✓ Valider"}[k]||k,cls=k==="eff"?"eff":k==="ok"?"ok":"";
+  const span=k==="0"?` style="grid-column:span ${6-2*(extras.length-1)}"`:"";
+  return `<button data-k="${k}" class="${cls}"${span} aria-label="${k==="eff"?"Effacer":k==="ok"?"Valider":k==="−"?"moins":k===","?"virgule":k}">${lab}</button>`}).join("");
+$("clavier").addEventListener("click",e=>{const b=e.target.closest("button");if(b)touche(b.dataset.k)});
+document.addEventListener("keydown",e=>{if($("jeu").hidden)return;
+  let k=null;if(/^[0-9]$/.test(e.key))k=e.key;else if(e.key==="Backspace")k="eff";else if(e.key==="Enter")k="ok";
+  else if((e.key===","||e.key===".")&&JEU.virgule)k=",";else if(e.key==="-"&&JEU.moins)k="−";
+  if(k){touche(k);e.preventDefault()}});
+
+/* --- règles --- */
+$("r-but").innerHTML=JEU.but;
+$("r-repondre").innerHTML=["Tape le résultat avec le clavier de l'écran ou celui de l'ordinateur.",
+  "Dès que ta réponse a le bon nombre de caractères, le jeu vérifie tout seul. Sinon, appuie sur <b>Valider</b>.",
+  ...(JEU.astuces||[]),"Tu t'es trompé ? La bonne réponse s'affiche. Lis-la bien, puis on continue."].map(x=>`<li>${x}</li>`).join("");
+$("r-etoiles").innerHTML=`<b>★</b> 7 bonnes réponses sur 10<br><b>★★</b> 10 sur 10<br><b>★★★</b> 10 sur 10, en moins de ${JEU.seuil} secondes par calcul en moyenne`;
+$("aide-etoiles").textContent=`10 bonnes réponses sur 10 pour 2 étoiles, et en moins de ${JEU.seuil} secondes chacune pour la 3e.`;
+$("seuils").innerHTML=PERSOS.map(p=>`<div><svg aria-hidden="true"><use href="#${p.id}"/></svg>${p.nom}<br><b>${p.seuil?p.seuil+" ★":"dès le début"}</b></div>`).join("");
+
+/* --- événements --- */
+$("go-chrono").addEventListener("click",()=>start("chrono"));
+$("delais").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S.delai=Number(b.dataset.d);save();bip(520,.08,"triangle");accueil()});
+$("go-diff").addEventListener("click",()=>start("diff"));
+$("cats").addEventListener("click",e=>{const b=e.target.closest(".cat");if(b)start("cat",b.dataset.c)});
+$("collec").addEventListener("click",e=>{const b=e.target.closest(".perso");if(!b||b.disabled)return;S.perso=b.dataset.p;save();bip(660,.1,"triangle");accueil()});
+$("stop").addEventListener("click",()=>{clearInterval(timer);timer=null;G=null;accueil()});
+$("rejouer").addEventListener("click",e=>{const d=e.currentTarget.dataset;start(d.mode||"chrono",d.c||undefined)});
+$("menu").addEventListener("click",accueil);
+const majSon=()=>{$("son").textContent="Son : "+(S.son?"oui":"non");$("son").setAttribute("aria-pressed",S.son)};
+$("son").addEventListener("click",()=>{S.son=!S.son;save();majSon();bip(660)});
+function route(){
+  if(location.hash==="#regles"){if(G){clearInterval(timer);timer=null;G=null}show("regles")}
+  else if($("jeu").hidden&&$("fin").hidden)accueil();
+}
+window.addEventListener("hashchange",route);
+majSon();accueil();route();
+}
+</script>
+</body>
+</html>
