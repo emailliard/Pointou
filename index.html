@@ -192,6 +192,14 @@ button.btn { border: none; cursor: pointer; }
 .pv.cours { --c: var(--rouge); border-color: var(--rouge); }
 .pv.cours .tag { background: var(--rouge); }
 .pv .tag { font: 700 .72rem var(--font-display); background: var(--vert); color: #14181e; border-radius: 5px; padding: 1px 6px; }
+.seq-corps { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 12px 20px; }
+.seq-gauche { display: grid; gap: 12px; align-content: start; }
+.seq-droite { border-left: 1px dashed var(--line); padding-left: 20px; }
+.rub h4 { font: 600 .78rem var(--font-display); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+@media (max-width: 640px) {
+  .seq-corps { grid-template-columns: 1fr; }
+  .seq-droite { border-left: none; padding-left: 0; }
+}
 .bientot-seq { margin: 0; color: var(--muted); font-size: .92rem; font-style: italic; }
 
 /* --- conseils --- */
@@ -760,11 +768,15 @@ function lienVideo(v) {
 }
 
 function lienJeu(j) {
-  return `<a class="pv jeu-auto" style="--c:${j.c}" href="${esc(j.lien)}"><svg aria-hidden="true"><use href="#${j.perso}"/></svg><span class="tag">Automatisme</span><span>${esc(j.titre)}</span></a>`;
+  return `<a class="pv jeu-auto" style="--c:${j.c}" href="${esc(j.lien)}"><svg aria-hidden="true"><use href="#${j.perso}"/></svg><span>${esc(j.titre)}</span></a>`;
 }
 
 function lienCours(c) {
-  return `<a class="pv cours" href="${esc(c.fichier)}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#hulotte"/></svg><span class="tag">Je sais faire</span><span>${esc(c.titre)}</span></a>`;
+  return `<a class="pv cours" href="${esc(c.fichier)}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#hulotte"/></svg><span>${esc(c.titre)}</span></a>`;
+}
+
+function rubrique(nom, liens, vide) {
+  return `<div class="rub"><h4>${nom}</h4>${liens.length ? `<div class="pvs">${liens.join("")}</div>` : `<p class="bientot-seq">${vide}</p>`}</div>`;
 }
 
 function rendreProgression() {
@@ -790,10 +802,13 @@ function rendreProgression() {
         const vs = VIDEOS.filter(v => v.niveau === niveau && v.seq === n);
         const js = AUTOMATISMES.filter(j => j.niveau === niveau && j.seq === n);
         const cs = COURS.filter(c => c.niveau === niveau && c.seq === n);
-        const liens = cs.map(lienCours).concat(vs.map(lienVideo), js.map(lienJeu));
+
         return `<li class="seq" style="--c:${DOMAINES[d].c}">
           <div class="seq-tete"><span class="num">Séquence ${n}</span><h3>${esc(titre)}</h3></div>
-          ${liens.length ? `<div class="pvs">${liens.join("")}</div>` : `<p class="bientot-seq">Fiche et vidéos bientôt en ligne</p>`}
+          <div class="seq-corps">
+            <div class="seq-gauche">${rubrique("Je sais faire", cs.map(lienCours), "Bientôt en ligne")}${rubrique("Automatismes", js.map(lienJeu), "Pas encore de jeu")}</div>
+            <div class="seq-droite">${rubrique("Vidéos", vs.map(lienVideo), "Pas encore de vidéo")}</div>
+          </div>
         </li>`;
       }).join("")}</ol>
     </section>`).join("");
