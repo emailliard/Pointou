@@ -136,21 +136,6 @@ h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
 .btn.bientot { background: transparent; color: var(--muted); border: 2px dashed var(--line); cursor: default; }
 button.btn { border: none; cursor: pointer; }
 
-/* --- vidéo de Noël (encadré en tête de page, affiché jusqu'à la date NOEL.jusquau) --- */
-.noel { margin-top: 26px; border: 2px solid var(--rouge); border-radius: 18px; background: var(--surface);
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 20px; padding: 18px; align-items: center; }
-.noel[hidden] { display: none; }
-.noel:has(> .ecran[hidden]) { grid-template-columns: 1fr; }
-.noel-texte { display: grid; gap: 10px; justify-items: start; }
-.noel-texte .eyebrow { color: var(--rouge); }
-.noel-texte h2 { font-size: clamp(1.5rem, 3.5vw, 2.1rem); font-weight: 700; }
-.noel-texte h2 .p { color: var(--jaune); }
-.noel-texte p { margin: 0; color: var(--muted); }
-.noel-perso { width: 86px; height: 86px; }
-.noel .ecran { border-radius: 12px; overflow: hidden; }
-.noel .btn { background: var(--rouge); }
-@media (max-width: 760px) { .noel { grid-template-columns: 1fr; } }
-
 /* --- lecteur intégré --- */
 .lecteur {
   width: min(1100px, calc(100vw - 32px)); max-width: 100%; padding: 0; border: 2px solid var(--line);
@@ -301,22 +286,6 @@ footer { margin-top: 32px; color: var(--muted); font-size: .88rem; }
       <a class="auto" id="lien-auto" href="automatismes.html">Automatismes</a>
     </div>
   </header>
-
-  <section class="noel" id="noel" aria-labelledby="noel-titre" hidden>
-    <div class="noel-texte">
-      <svg class="noel-perso" viewBox="0 0 100 100" aria-hidden="true">
-        <use href="#pointou"/>
-        <path d="M24 30 Q48 2 80 22 L70 34 Q50 26 28 38 Z" fill="#FC6255"/>
-        <path d="M22 32 Q50 20 76 30" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
-        <circle cx="82" cy="20" r="7" fill="#fff"/>
-      </svg>
-      <div class="eyebrow">Spécial Noël</div>
-      <h2 id="noel-titre">Les maths de <span class="p">Noël</span></h2>
-      <p>Une vidéo pour réviser les notions de la période 2 avant les vacances. Bonnes fêtes à toutes et à tous !</p>
-      <a class="btn" id="noel-lien" href="#" target="_blank" rel="noopener">▶ Regarder sur Tubes</a>
-    </div>
-    <div class="ecran" id="noel-ecran" hidden></div>
-  </section>
 
 
   <div class="onglets" role="tablist" aria-label="Domaines" id="onglets"></div>
@@ -582,10 +551,6 @@ const VIDEOS = [
     resume: "Décomposer un problème, repérer des régularités et écrire une suite d'instructions : penser comme un ordinateur.",
     duree: "", lien: "https://tube-sciences-technologies.apps.education.fr/w/wB4F5opJiRTywF7TDNizFy" },
   /* « periode » (sans « seq ») : vidéo de révision affichée en tête de la période dans « Ma progression » */
-  { theme: "revisions", niveau: "5e", mention: "Spécial Noël", perso: "pointou", c: "var(--rouge)", formule: "Défi de Noël",
-    periode: 2, titre: "Les maths de Noël",
-    resume: "Spécial Noël : une vidéo pour réviser les notions de la période 2 avant les vacances.",
-    duree: "", lien: "https://tube-sciences-technologies.apps.education.fr/w/tsQaNAyh8f9FkehFsnM3TH" },
 ];
 const NIVEAUX = ["Tous", "6e", "5e", "4e", "3e"];
 
@@ -722,28 +687,6 @@ function lienIntegre(lien) {
   return m ? `${m[1]}/videos/embed/${m[2]}?title=0&warningTitle=0&peertubeLink=0&autoplay=1` : lien;
 }
 
-/* LA VIDÉO DE NOËL — encadré en haut de page, affiché jusqu'à la date « jusquau » (non comprise).
-   Pour l'enlever plus tôt ou la garder plus longtemps, changer cette date. */
-const NOEL = { lien: "https://tube-sciences-technologies.apps.education.fr/w/tsQaNAyh8f9FkehFsnM3TH",
-  titre: "Les maths de Noël", jusquau: "2027-01-04" };
-(function () {
-  if (new Date().toISOString().slice(0, 10) >= NOEL.jusquau) return;
-  document.getElementById("noel").hidden = false;
-  document.getElementById("noel-lien").href = NOEL.lien;
-  if (!INTEGRER) return;
-  const f = document.createElement("iframe");
-  f.src = lienIntegre(NOEL.lien).replace("&autoplay=1", "");
-  f.title = NOEL.titre;
-  f.allow = "fullscreen; picture-in-picture";
-  f.setAttribute("allowfullscreen", "");
-  f.loading = "lazy";
-  const e = document.getElementById("noel-ecran");
-  e.replaceChildren(f); e.hidden = false;
-  document.getElementById("noel-lien").textContent = "La vidéo ne s'affiche pas ? Ouvre-la sur Tubes";
-  document.getElementById("noel-lien").className = "";
-  document.getElementById("noel-lien").style.color = "var(--bleu)";
-})();
-
 const lecteur = document.getElementById("lecteur");
 function ouvrirVideo(v) {
   lecteur.style.setProperty("--c", v.c);
@@ -819,7 +762,10 @@ function rendre() {
   }
   zone.setAttribute("role", "tabpanel"); zone.removeAttribute("aria-label");
   const liste = VIDEOS.filter(v => niveau === "Tous" || v.niveau === niveau);
-  document.getElementById("onglets").innerHTML = ONGLETS.map(o => {
+  /* un onglet sans aucune vidéo (par exemple Révisions, tant qu'il est vide) n'est pas affiché */
+  const visibles = ONGLETS.filter(o => o.rubriques.some(r => VIDEOS.some(v => v.theme === r.id)));
+  if (!visibles.some(x => x.id === onglet)) onglet = visibles[0].id;
+  document.getElementById("onglets").innerHTML = visibles.map(o => {
     const n = liste.filter(v => o.rubriques.some(r => r.id === v.theme)).length;
     return `<button class="onglet" role="tab" id="tab-${o.id}" data-o="${o.id}" aria-selected="${o.id === onglet}">
       <svg aria-hidden="true"><use href="#${ICONES[o.id]}"/></svg>${o.nom} <span class="n" style="font:400 .9rem var(--font-body);color:var(--muted)">${n}</span></button>`;
