@@ -136,6 +136,21 @@ h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
 .btn.bientot { background: transparent; color: var(--muted); border: 2px dashed var(--line); cursor: default; }
 button.btn { border: none; cursor: pointer; }
 
+/* --- vidéo de Noël (encadré en tête de page, affiché jusqu'à la date NOEL.jusquau) --- */
+.noel { margin-top: 26px; border: 2px solid var(--rouge); border-radius: 18px; background: var(--surface);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 20px; padding: 18px; align-items: center; }
+.noel[hidden] { display: none; }
+.noel:has(> .ecran[hidden]) { grid-template-columns: 1fr; }
+.noel-texte { display: grid; gap: 10px; justify-items: start; }
+.noel-texte .eyebrow { color: var(--rouge); }
+.noel-texte h2 { font-size: clamp(1.5rem, 3.5vw, 2.1rem); font-weight: 700; }
+.noel-texte h2 .p { color: var(--jaune); }
+.noel-texte p { margin: 0; color: var(--muted); }
+.noel-perso { width: 86px; height: 86px; }
+.noel .ecran { border-radius: 12px; overflow: hidden; }
+.noel .btn { background: var(--rouge); }
+@media (max-width: 760px) { .noel { grid-template-columns: 1fr; } }
+
 /* --- lecteur intégré --- */
 .lecteur {
   width: min(1100px, calc(100vw - 32px)); max-width: 100%; padding: 0; border: 2px solid var(--line);
@@ -193,6 +208,8 @@ button.btn { border: none; cursor: pointer; }
   .seq-droite { border-left: none; padding-left: 0; }
 }
 .bientot-seq { margin: 0; color: var(--muted); font-size: .92rem; font-style: italic; }
+.revision-periode { background: var(--surface); border: 2px dashed var(--rouge); border-radius: 12px; padding: 12px 16px; display: grid; gap: 8px; }
+.revision-periode h4 { font: 600 .78rem var(--font-display); letter-spacing: .08em; text-transform: uppercase; color: var(--rouge); margin: 0; }
 
 /* --- conseils --- */
 .conseils {
@@ -285,6 +302,22 @@ footer { margin-top: 32px; color: var(--muted); font-size: .88rem; }
     </div>
   </header>
 
+  <section class="noel" id="noel" aria-labelledby="noel-titre" hidden>
+    <div class="noel-texte">
+      <svg class="noel-perso" viewBox="0 0 100 100" aria-hidden="true">
+        <use href="#pointou"/>
+        <path d="M24 30 Q48 2 80 22 L70 34 Q50 26 28 38 Z" fill="#FC6255"/>
+        <path d="M22 32 Q50 20 76 30" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+        <circle cx="82" cy="20" r="7" fill="#fff"/>
+      </svg>
+      <div class="eyebrow">Spécial Noël</div>
+      <h2 id="noel-titre">Les maths de <span class="p">Noël</span></h2>
+      <p>Une vidéo pour réviser les notions de la période 2 avant les vacances. Bonnes fêtes à toutes et à tous !</p>
+      <a class="btn" id="noel-lien" href="#" target="_blank" rel="noopener">▶ Regarder sur Tubes</a>
+    </div>
+    <div class="ecran" id="noel-ecran" hidden></div>
+  </section>
+
 
   <div class="onglets" role="tablist" aria-label="Domaines" id="onglets"></div>
 
@@ -354,6 +387,9 @@ const ONGLETS = [
   ]},
   { id: "algo", nom: "Algorithmique", rubriques: [
     { id: "pensee", nom: "Pensée informatique" },
+  ]},
+  { id: "revisions", nom: "Révisions", rubriques: [
+    { id: "revisions", nom: "Révisions de période" },
   ]},
 ];
 const VIDEOS = [
@@ -545,6 +581,11 @@ const VIDEOS = [
     seq: 1, titre: "La pensée informatique",
     resume: "Décomposer un problème, repérer des régularités et écrire une suite d'instructions : penser comme un ordinateur.",
     duree: "", lien: "https://tube-sciences-technologies.apps.education.fr/w/wB4F5opJiRTywF7TDNizFy" },
+  /* « periode » (sans « seq ») : vidéo de révision affichée en tête de la période dans « Ma progression » */
+  { theme: "revisions", niveau: "5e", mention: "Spécial Noël", perso: "pointou", c: "var(--rouge)", formule: "Défi de Noël",
+    periode: 2, titre: "Les maths de Noël",
+    resume: "Spécial Noël : une vidéo pour réviser les notions de la période 2 avant les vacances.",
+    duree: "", lien: "https://tube-sciences-technologies.apps.education.fr/w/tsQaNAyh8f9FkehFsnM3TH" },
 ];
 const NIVEAUX = ["Tous", "6e", "5e", "4e", "3e"];
 
@@ -599,8 +640,11 @@ const AUTOMATISMES = [
   { titre: "Doubles, moitiés, triples et tiers", niveau: "6e", seq: 3, perso: "un", c: "#9AA8FF", lien: "auto-doubles.html" },
   { titre: "Les compléments à 10 et à 100", niveau: "6e", seq: 4, perso: "zero", c: "var(--vert)", lien: "auto-complements.html" },
   { titre: "Additionner et soustraire des décimaux", niveau: "6e", seq: 4, perso: "pointou", c: "#B5E06A", lien: "auto-decimaux.html" },
+  { titre: "Ordre de grandeur d'un calcul", niveau: "6e", seq: 4, perso: "pointou", c: "#36C5B7", lien: "auto-grandeur-calculs.html" },
   { titre: "Fraction d'une quantité", niveau: "6e", seq: 6, perso: "compassine", c: "var(--violet)", lien: "auto-fractions.html" },
   { titre: "Multiplier et diviser par 10, 100, 0,1", niveau: "6e", seq: 7, perso: "reglo", c: "var(--bleu)", lien: "auto-dix.html" },
+  { titre: "Ordre de grandeur d'un calcul", niveau: "6e", seq: 7, perso: "pointou", c: "#36C5B7", lien: "auto-grandeur-calculs.html" },
+  { titre: "Ordre de grandeur d'une quantité", niveau: "6e", seq: 16, perso: "reglo", c: "#D9A066", lien: "auto-grandeur-quantites.html" },
   { titre: "Additionner des relatifs", niveau: "5e", seq: 4, perso: "zero", c: "var(--rouge)", lien: "auto-relatifs.html" },
   { titre: "Développer", niveau: "4e", seq: 5, perso: "un", c: "#FFB86B", lien: "auto-developper.html" },
   { titre: "Les carrés jusqu'à 15²", niveau: "4e", seq: 6, perso: "trigo", c: "var(--jaune)", lien: "auto-carres.html" },
@@ -678,6 +722,28 @@ function lienIntegre(lien) {
   return m ? `${m[1]}/videos/embed/${m[2]}?title=0&warningTitle=0&peertubeLink=0&autoplay=1` : lien;
 }
 
+/* LA VIDÉO DE NOËL — encadré en haut de page, affiché jusqu'à la date « jusquau » (non comprise).
+   Pour l'enlever plus tôt ou la garder plus longtemps, changer cette date. */
+const NOEL = { lien: "https://tube-sciences-technologies.apps.education.fr/w/tsQaNAyh8f9FkehFsnM3TH",
+  titre: "Les maths de Noël", jusquau: "2027-01-04" };
+(function () {
+  if (new Date().toISOString().slice(0, 10) >= NOEL.jusquau) return;
+  document.getElementById("noel").hidden = false;
+  document.getElementById("noel-lien").href = NOEL.lien;
+  if (!INTEGRER) return;
+  const f = document.createElement("iframe");
+  f.src = lienIntegre(NOEL.lien).replace("&autoplay=1", "");
+  f.title = NOEL.titre;
+  f.allow = "fullscreen; picture-in-picture";
+  f.setAttribute("allowfullscreen", "");
+  f.loading = "lazy";
+  const e = document.getElementById("noel-ecran");
+  e.replaceChildren(f); e.hidden = false;
+  document.getElementById("noel-lien").textContent = "La vidéo ne s'affiche pas ? Ouvre-la sur Tubes";
+  document.getElementById("noel-lien").className = "";
+  document.getElementById("noel-lien").style.color = "var(--bleu)";
+})();
+
 const lecteur = document.getElementById("lecteur");
 function ouvrirVideo(v) {
   lecteur.style.setProperty("--c", v.c);
@@ -702,7 +768,7 @@ document.getElementById("liste").addEventListener("click", e => {
   ouvrirVideo(VIDEOS[+b.dataset.video]);
 });
 
-const ICONES = { nombres: "pointou", geometrie: "trigo", algo: "un" };
+const ICONES = { nombres: "pointou", geometrie: "trigo", algo: "un", revisions: "hulotte" };
 
 let niveau = "Tous";
 try { niveau = localStorage.getItem("niveau") || "Tous"; } catch (e) {}
@@ -838,6 +904,8 @@ function rendreProgression() {
   zone.innerHTML = legende + prog.map((seqs, i) => `
     <section class="periode${i === ici ? " ici" : ""}" id="r-p${i + 1}">
       <h2>${PERIODES[i].nom} <span class="n">${PERIODES[i].quand}</span>${i === ici ? `<span class="maintenant">En ce moment</span>` : ""}</h2>
+      ${(() => { const rv = VIDEOS.filter(v => v.niveau === niveau && v.periode === i + 1 && !v.seq);
+        return rv.length ? `<div class="revision-periode"><h4>Révisions de la période</h4><div class="pvs">${rv.map(lienVideo).join("")}</div></div>` : ""; })()}
       <ol class="seqs">${seqs.map(([n, d, titre]) => {
         const vs = VIDEOS.filter(v => v.niveau === niveau && v.seq === n);
         const js = AUTOMATISMES.filter(j => j.niveau === niveau && j.seq === n);
